@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucas Hutchison portfolio</title>
+<meta name="description" content="Mechanical engineering portfolio of Lucas Hutchison: pump control circuit design, machining, SolidWorks and testing projects.">
+<meta property="og:title" content="Lucas Hutchison, mechanical engineering portfolio">
+<meta property="og:description" content="Pump control circuit design, machining, SolidWorks and testing projects.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0e1a,#eef1fb);--soft:light-dark(#4a5066,#aab2cc);--zone:light-dark(#eef2ff,#131a30);--line:light-dark(#c3cdf0,#2d3962);--cob:#1240e0;--link:light-dark(#1240e0,#9db4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+p{margin:0;max-width:66ch}a{color:var(--link)}
+:focus-visible{outline:3px solid #ff8a1f;outline-offset:3px}
+.band{padding:clamp(40px,6vw,76px) max(20px,calc((100vw - 1180px)/2))}
+.zone{background:var(--zone)}.soft{color:var(--soft)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px clamp(32px,5vw,72px);align-items:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--cob);color:#fff}
+header.hero{padding-top:20px}
+.hero a{color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:clamp(24px,4vw,48px)}
+nav a{padding:10px 0;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
+.hero h1{font-size:clamp(38px,6vw,52px)}
+.hero p{font-size:18px;margin:18px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btns a{padding:12px 20px;border:2px solid #fff;border-radius:6px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.btns a:first-child{background:#fff;color:var(--cob)}
+.rig{margin:0;background:#fff;color:#0b0e1a;border-radius:10px;padding:18px}
+.rig svg{display:block;width:100%;height:auto}
+.rig text{font:600 17px Inter,system-ui,sans-serif;fill:#0b0e1a}
+.rig label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-weight:600;margin-top:12px}
+.rig input{width:100%;height:44px;margin:0;accent-color:#1240e0;cursor:pointer}
+.rig figcaption{font-size:14px;color:#4a5066}
+#pump,#relay,#valve,.live{transition:fill .2s,stroke .2s}
+</style>
+<header class="band hero">
+  <nav aria-label="Sections"><a href="#pumps">Pump control</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <div class="split">
+    <div>
+      <h1>Lucas Hutchison</h1>
+      <p>Mechanical engineering student at Montana State, minoring in mechatronics. I design, build and test electromechanical systems, most recently in the tunnels at The Boring Company.</p>
+      <p>Looking for a Summer 2027 internship in test and evaluation, instrumentation, systems integration or controls.</p>
+      <div class="btns"><a href="#pumps">See the pump project</a><a href="https://www.linkedin.com/in/lucas-hutchison">LinkedIn</a></div>
+    </div>
+    <figure class="rig">
+      <svg viewBox="0 0 440 345" role="img" aria-label="Water collects in a pit. A level sensor signals a controller, which switches a relay. The relay opens a solenoid valve that starts the pump.">
+        <rect y="90" width="440" height="255" fill="#cfd6e6"/>
+        <rect x="40" y="90" width="210" height="220" fill="#f5f7fd"/>
+        <rect id="water" x="40" y="164" width="210" height="146" fill="#7fa2ff"/>
+        <path d="M40 190H250" stroke="#0b0e1a" stroke-width="1.5" stroke-dasharray="6 5"/>
+        <path d="M90 275V66H0" fill="none" stroke="#5a6480" stroke-width="13"/>
+        <path id="flow" d="M90 275V66H0" fill="none" stroke="#7fa2ff" stroke-width="6"/>
+        <path class="live" d="M215 60V48H270" fill="none" stroke="#ff8a1f" stroke-width="4"/>
+        <rect x="211" y="58" width="8" height="126" fill="#5a6480"/><circle cx="215" cy="190" r="10" fill="#0b0e1a"/>
+        <path class="live" d="M345 78V135M345 175V225M345 265V329H90V308" fill="none" stroke="#ff8a1f" stroke-width="4"/>
+        <rect x="270" y="20" width="150" height="58" rx="6" fill="#0b0e1a"/><text x="345" y="55" text-anchor="middle" style="fill:#fff">Controller</text>
+        <rect id="relay" x="290" y="135" width="110" height="42" rx="6" fill="#ff8a1f"/><text x="345" y="162" text-anchor="middle">Relay</text>
+        <rect id="valve" x="275" y="225" width="140" height="42" rx="6" fill="#ff8a1f"/><text x="345" y="252" text-anchor="middle">Solenoid valve</text>
+        <rect id="pump" x="52" y="262" width="76" height="46" rx="8" fill="#ff8a1f"/><text x="90" y="291" text-anchor="middle">Pump</text>
+        <text x="203" y="116" text-anchor="end">Level sensor</text><text x="2" y="48">Water out</text>
+      </svg>
+      <label for="level"><span>Raise the water</span><span id="state" aria-live="polite">Pump running</span></label>
+      <input id="level" type="range" min="10" max="100" value="80">
+      <figcaption>Simplified illustration. The <a href="#pumps" style="color:#1240e0">real circuit</a> is below.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+<style>
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:24px;margin:36px 0 0}
+.facts div{border-top:3px solid var(--link);padding-top:12px}
+.facts dt{font:600 clamp(32px,4vw,44px)/1.1 "Space Grotesk",sans-serif;color:var(--link)}
+.facts dd{margin:4px 0 0}
+#pumps .split{align-items:start;margin-top:24px}
+#pumps .draft{margin-top:44px;align-items:center}
+.sheet{margin:40px 0 0}.draft .sheet{margin:0}
+.sheet img{display:block;max-width:100%;width:100%;height:auto;background:#fff;border:1px solid var(--line)}
+.scroll{overflow-x:auto}.scroll img{min-width:820px;max-width:none}
+.sheet figcaption{margin-top:10px;font-size:14px;color:var(--soft)}
+.draft ul{margin:16px 0 0;padding-left:20px}.draft li{margin-bottom:12px}
+</style>
+<section class="band" id="pumps">
+  <h2>Automatic pump control for tunneling operations</h2>
+  <p class="soft" style="margin-top:10px">The Boring Company, Las Vegas. Electrical team, September to December 2026</p>
+  <div class="split">
+    <p>I designed a control system that watches water level and starts a diaphragm pump when the water rises. It takes power from the 480 V mining-light supply, steps it down to 12 V, and uses a microcontroller to read the sensors.</p>
+    <p>A microcontroller pin can't power a solenoid valve directly. So the pin drives a transistor, the transistor switches a relay, and the relay carries the valve's current. A bypass button and indicator lights connect to the same controller.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>480 V</dt><dd>AC supply, stepped down to 12 V DC</dd></div>
+    <div><dt>2.6 mA</dt><dd>from the microcontroller pin</dd></div>
+    <div><dt>1.67 A</dt><dd>switched to the solenoid valve</dd></div>
+    <div><dt>$222</dt><dd>estimated cost of listed parts</dd></div>
+  </dl>
+  <figure class="sheet">
+    <div class="scroll" tabindex="0" role="region" aria-label="Circuit schematic, scrolls sideways on small screens"><img src="schematic.png" width="2480" height="1754" alt="Schematic of the pump system. A 480 volt supply feeds a transformer and a 12 volt power supply. A microcontroller drives an NPN transistor, which switches a relay that powers a solenoid valve. Flyback diodes protect the relay coil and valve circuits."></div>
+    <figcaption>Circuit schematic, Rev A, November 2026. <a href="schematic.png">Open full size</a></figcaption>
+  </figure>
+  <div class="split draft">
+    <figure class="sheet"><img src="sketch.png" width="1451" height="1700" alt="Hand-drawn version of the pump circuit with current and resistor calculations in the lower corner."><figcaption>Hand sketch with sizing calculations</figcaption></figure>
+    <div>
+      <h3>From sketch to schematic</h3>
+      <ul>
+        <li><strong>Base resistor.</strong> The sketch sized it at 1 k&#8486; with an ideal transistor. Rev A rechecks it with a 0.7 V base-emitter drop: 2.6 mA still saturates the transistor at the relay's 33.3 mA.</li>
+        <li><strong>Inductive loads.</strong> The relay coil and the valve each have a flyback diode to absorb the voltage spike when they switch off.</li>
+        <li><strong>Power margin.</strong> The load is about 1.7 A plus the microcontroller. The schematic calls for at least 2.5 A, and the selected supply is rated for 5 A.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band zone" id="tunnels">
+  <h2>Tunnel electrical build-out</h2>
+  <p style="margin-top:14px">On the same team, I helped prepare, install and troubleshoot lighting, plumbing, ventilation, surveillance and fire-life safety systems. I also directed an outsourced crew installing the lighting between the Las Vegas Convention Center and Encore, which finished on schedule.</p>
+  <dl class="facts">
+    <div><dt>~8 miles</dt><dd>of new tunnel I helped open</dd></div>
+    <div><dt>5</dt><dd>underground stations</dd></div>
+    <div><dt>6 people</dt><dd>on the crew I directed</dd></div>
+    <div><dt>1 mile</dt><dd>of lighting the crew completed</dd></div>
+  </dl>
+</section>
+
+<style>
+.proj{padding:32px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{margin-top:28px}.proj:last-child{padding-bottom:0}
+.proj p{margin-top:12px}
+.why{margin:10px 0 0;padding-left:20px}.why li{margin-bottom:8px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.shots .sheet{margin:0}.shots .wide{grid-column:1/-1}
+.shots .sheet:not(.wide) img{aspect-ratio:1;object-fit:cover}
+.bars{display:grid;gap:12px}
+.bars div{padding:12px 14px;border-radius:4px;font-weight:600;white-space:nowrap}
+.bars .a{width:52%;background:var(--line)}.bars .b{width:100%;background:var(--cob);color:#fff}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.steps li{padding:9px 14px;border-radius:4px;background:var(--bg);border:1px solid var(--line);font-weight:500}
+</style>
+<section class="band" id="projects">
+  <h2>More projects</h2>
+  <article class="proj">
+    <div class="split">
+      <div><h3>Machined model car</h3><p>I designed and assembled the full vehicle in SolidWorks, reworking the axles and body so the parts could be made and would fit together. Then I fabricated the engine block, chassis and drivetrain components.</p></div>
+      <ul class="steps" aria-label="Processes used"><li>SolidWorks</li><li>Milling</li><li>Turning</li><li>Casting</li><li>Injection molding</li><li>Forming</li></ul>
+    </div>
+    <div class="shots">
+      <figure class="sheet"><img src="car.jpg" width="1100" height="1100" alt="Finished model car with a clear formed body over blue seats, blue wheels and a metal engine block."><figcaption>The finished car, with the engine block visible through the body</figcaption></figure>
+      <figure class="sheet"><img src="underside.jpg" width="1100" height="1100" alt="Underside of the model car, showing a flat metal chassis, two axles in bent brackets and four blue wheels."><figcaption>The underside, showing the chassis, axles and wheels</figcaption></figure>
+      <figure class="sheet"><img src="milling.jpg" width="1100" height="1100" alt="An end mill cutting an angled face on a metal block held in a machine vise."><figcaption>Milling the engine block's angled faces</figcaption></figure>
+      <figure class="sheet"><img src="block.jpg" width="1100" height="1100" alt="Finished metal engine block with three cylinder bores on each angled side and two mounting holes on top."><figcaption>The engine block with its six cylinder holes</figcaption></figure>
+    </div>
+  </article>
+  <article class="proj split">
+    <div><h3>Bungee-powered crossbow</h3><p>For a class project at Montana State, I modeled a base-mounted crossbow in SolidWorks and drew the assembly and most of the part sheets. A teammate drew the trigger mechanism.</p><p>The frame is wood, with plastic tubing for the bow and a PVC channel to guide the projectile. The drawing set runs 13 sheets, with dimensions, tolerances and a 12-item parts list.</p>
+    <ul class="steps" style="margin-top:18px" aria-label="Skills used"><li>SolidWorks</li><li>Assembly modeling</li><li>Part drawings</li><li>Tolerances</li></ul></div>
+    <figure class="sheet" style="margin:0"><img src="crossbow.png" width="1932" height="1776" alt="Top, isometric, front and side views of a crossbow assembly on a flat base, with numbered callouts to its parts."><figcaption>Views from the assembly drawing, December 2024</figcaption></figure>
+  </article>
+  <article class="proj">
+    <div class="split">
+      <div><h3>Spring-powered vehicle</h3><p>I designed and modeled a mousetrap car in SolidWorks to travel as far as possible, with a light balsa frame and compact discs for wheels. I drew eight sheets and wrote six step-by-step manufacturing plans to build it.</p><p>Two changes took it from 28 to 54 feet:</p>
+      <ul class="why"><li><strong>Ball bearings on the axle</strong> cut the energy lost to friction.</li><li><strong>A longer lever arm</strong> stopped the arm from snapping, which had wasted much of the spring's stored energy.</li></ul>
+      <div class="bars" style="margin-top:22px" role="img" aria-label="Travel distance rose from 28 feet to 54 feet"><div class="a">First version: 28 ft</div><div class="b">Final version: 54 ft</div></div></div>
+      <figure class="sheet" style="margin:0"><img src="exploded.png" style="max-height:520px;object-fit:contain" width="1151" height="1319" alt="Exploded view of the mousetrap car, with numbered callouts to the disc wheels, bearings, axles, balsa frame, mousetrap, lever arm and hook."><figcaption>Exploded view, October 2024. Item 5 is a ball bearing and item 8 is the lever arm.</figcaption></figure>
+    </div>
+    <figure class="sheet" style="margin-top:28px"><div class="scroll" tabindex="0" role="region" aria-label="Side panel drawing, scrolls sideways on small screens"><img src="panel.png" style="min-width:640px" width="1876" height="1058" alt="Dimensioned drawing of the 13 by 2 inch side panel, with two axle holes and a center slot marked as a critical feature."></div><figcaption>Side panel drawing. The slot holds the car's base, so it has its own tolerance callout.</figcaption></figure>
+  </article>
+  <article class="proj split">
+    <div><h3>Materials testing and instrumentation</h3><p>I ran tensile and Rockwell hardness tests to study stress-strain behavior and how materials fail, then compared my data with published properties in Excel. I also built circuits and measured them.</p></div>
+    <ul class="steps" aria-label="Equipment used"><li>Universal testing machine</li><li>Rockwell tester</li><li>Oscilloscope</li><li>Multimeter</li><li>Excel</li></ul>
+  </article>
+</section>
+
+<style>
+.job{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 48px;padding:26px 0;border-top:1px solid var(--line)}
+.job:first-of-type{margin-top:28px}.job:last-child{padding-bottom:0}
+.job div p{margin-top:6px}
+</style>
+<section class="band zone" id="experience">
+  <h2>More experience and education</h2>
+  <article class="job"><div><h3>Software Engineer Intern</h3><p class="soft">Global Travel Alliance, Bozeman<br>June to September 2026</p></div><p>Owned the rebuild of a ~55-page nonprofit website, Global Doing Good, from redesign to production in Statamic and Laravel. Integrated donation and newsletter systems and fixed bugs and security vulnerabilities, working in a six-person engineering team.</p></article>
+  <article class="job"><div><h3>Founder, AmuseMT</h3><p class="soft">Catering business, Bozeman<br>2024 to 2026</p></div><p>Started a local catering business that grossed over $25K in its first year. Ran operations, marketing, logistics and quality control.</p></article>
+  <article class="job"><div><h3>B.S. Mechanical Engineering</h3><p class="soft">Montana State University, minor in Mechatronics<br>Expected May 2028</p></div><p><strong>GPA 3.85.</strong> Dean's List from Fall 2024 to Spring 2026, Jack &amp; Isabel Haynes Scholarship, MSU Premier Scholarship. Coursework includes circuits, mechanics of materials, dynamics, thermodynamics and engineering CAD.</p></article>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin-top:28px}
+.skills div{border-top:3px solid var(--link);padding-top:14px}.skills p{margin-top:8px}
+</style>
+<section class="band" id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h3>Electrical and controls</h3><p>Microcontrollers, relays and solenoids, control logic</p></div>
+    <div><h3>Software</h3><p>SolidWorks, AutoCAD, MATLAB, Python, Excel</p></div>
+    <div><h3>Fabrication</h3><p>Manual mill and lathe, 3D printing, injection molding, metal casting</p></div>
+    <div><h3>Testing</h3><p>Universal testing machine, Rockwell hardness, multimeters, oscilloscopes</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="band hero" id="contact">
+  <h2>Get in touch</h2>
+  <p>I'm based in Bozeman, Montana, and available for Summer 2027.</p>
+  <div class="btns"><a href="mailto:lucas.hutchison05@gmail.com">lucas.hutchison05@gmail.com</a><a href="https://www.linkedin.com/in/lucas-hutchison">LinkedIn</a></div>
+</footer>
+
+<script>
+{
+  const $=i=>document.getElementById(i),level=$('level');
+  const draw=()=>{
+    const y=300-level.value*1.7,on=y<=190,c=on?'#ff8a1f':'#a3abc0';
+    $('water').setAttribute('y',y);$('water').setAttribute('height',310-y);
+    for(const i of ['pump','relay','valve'])$(i).style.fill=c;
+    document.querySelectorAll('.live').forEach(e=>e.style.stroke=on?'#ff8a1f':'#7c86a3');
+    $('flow').style.visibility=on?'visible':'hidden';
+    const t=on?'Pump running':'Pump off';if($('state').textContent!==t)$('state').textContent=t;
+  };
+  level.addEventListener('input',draw);draw();
+}
+</script>
+</body>
+</html>
